@@ -328,7 +328,7 @@ export default function Footer() {
                 <li style={{ display: "flex", gap: "12px", alignItems: "flex-start", flexDirection: "column" }}>
                   <div style={{ display: "flex", gap: "16px", alignItems: "flex-start" }}>
                     <MapPin size={22} color="#ec4899" style={{ flexShrink: 0, marginTop: "2px" }} />
-                    <span>Teachers Colony Rd, Housing Board Colony, Siddipet, Telangana&nbsp;-&nbsp;502103</span>
+                    <span>Teachers colony Road no. 2, opposite to haripriya Icon, Siddipet, Telangana&nbsp;-&nbsp;502103</span>
                   </div>
                   <button
                     onClick={() => {
@@ -366,7 +366,7 @@ export default function Footer() {
 
                 <li style={{ display: "flex", gap: "16px", alignItems: "center" }}>
                   <Phone size={22} color="#eab308" style={{ flexShrink: 0 }} />
-                  <a href="tel:+911234567890">+91 12345 67890</a>
+                  <a href="tel:+917013717903">+91 70137 17903</a>
                 </li>
 
                 <li style={{ display: "flex", gap: "16px", alignItems: "center" }}>
@@ -376,7 +376,7 @@ export default function Footer() {
 
                 <li style={{ display: "flex", gap: "16px", alignItems: "center" }}>
                   <Clock size={22} color="#ef4444" style={{ flexShrink: 0 }} />
-                  <span>Mon – Sat: 8:00 AM – 4:00 PM</span>
+                  <span>Mon – Sat: 8:45 AM – 3:30 PM</span>
                 </li>
               </ul>
             </motion.div>
@@ -540,7 +540,7 @@ export default function Footer() {
                 )}
                 <iframe
                   title="Tiny Learners Play School Location"
-                  src="https://maps.google.com/maps?q=Tiny%20learners%20play%20school%2C%20Teachers%20Colony%20Rd%2C%20Housing%20Board%20Colony%2C%20Siddipet%2C%20Telangana%20502103&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                  src="https://maps.google.com/maps?q=Tiny%20learners%20play%20school%2C%20Teachers%20colony%20Road%20no.%202%2C%20opposite%20to%20haripriya%20Icon%2C%20Siddipet%2C%20Telangana%20502103&t=&z=16&ie=UTF8&iwloc=&output=embed"
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
@@ -553,7 +553,7 @@ export default function Footer() {
               
               {/* Address Details */}
               <p style={{ fontSize: "14px", color: "var(--muted)", textAlign: "center", fontWeight: "600", margin: "4px 0" }}>
-                📍 Teachers Colony Rd, Housing Board Colony, Siddipet, Telangana - 502103
+                📍 Teachers colony Road no. 2, opposite to haripriya Icon, Siddipet, Telangana - 502103
               </p>
             </motion.div>
           </div>

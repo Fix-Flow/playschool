@@ -7,36 +7,44 @@ import "./Programs.scss";
 
 const programData = [
   {
-    title: "Playgroup",
-    age: "1.5 - 2.5 Yrs",
-    time: "9:00 AM - 12:00 PM",
+    title: "Play Group",
+    age: "2 - 3 Yrs",
+    time: "8:45 AM - 3:30 PM",
     color: "pink",
     icon: "🎨",
-    desc: "Sensory play, social skills, and group activities."
+    desc: "Sensory play, basic coordination, and social interaction."
   },
   {
     title: "Nursery",
-    age: "2.5 - 3.5 Yrs",
-    time: "9:00 AM - 12:30 PM",
+    age: "3 - 4 Yrs",
+    time: "8:45 AM - 3:30 PM",
     color: "yellow",
     icon: "🔤",
-    desc: "Foundations in language, early math, and play."
+    desc: "Early language, pre-writing, numbers, and creative play."
   },
   {
     title: "Pre-KG",
-    age: "3.5 - 4.5 Yrs",
-    time: "9:00 AM - 1:00 PM",
+    age: "4 - 5 Yrs",
+    time: "8:45 AM - 3:30 PM",
     color: "blue",
     icon: "🚀",
-    desc: "Reading readiness and cognitive development."
+    desc: "Reading readiness, storytelling, and logical thinking."
   },
   {
-    title: "Daycare",
-    age: "1.5 - 8 Yrs",
-    time: "8:00 AM - 6:30 PM",
+    title: "Sr-KG",
+    age: "5 - 6 Yrs",
+    time: "8:45 AM - 3:30 PM",
+    color: "purple",
+    icon: "🎓",
+    desc: "Advanced math, phonics, and preparation for primary school."
+  },
+  {
+    title: "Day-care",
+    age: "1.5 - 2 Yrs",
+    time: "8:45 AM - 3:30 PM",
     color: "green",
     icon: "🏡",
-    desc: "Safe, nurturing care with engaging activities."
+    desc: "Safe, nurturing environment with active play and rest."
   }
 ];
 

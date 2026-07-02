@@ -13,7 +13,7 @@ const FAQ_ITEMS: FAQItem[] = [
   {
     emoji: '📅',
     question: 'What are the school timings?',
-    answer: 'Our school operates Monday to Saturday. Playgroup & Nursery: 9:00 AM – 12:00 PM. Junior KG & Senior KG: 8:30 AM – 1:30 PM. We also have an optional extended care program until 4:00 PM.',
+    answer: 'Our school timings are from 8:45 AM to 3:30 PM.',
   },
   {
     emoji: '🎒',
