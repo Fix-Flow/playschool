@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Baloo_2, Nunito } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import Loader from "@/components/ui/Loader";
 import CustomCursor from "@/components/ui/CustomCursor";
@@ -19,6 +20,12 @@ const baloo2 = Baloo_2({
 const nunito = Nunito({
   variable: "--font-nunito",
   subsets: ["latin"],
+  display: "swap",
+});
+
+const atop = localFont({
+  src: "../../public/fonts/atop/Atop-R99O3.ttf",
+  variable: "--font-atop",
   display: "swap",
 });
 
@@ -62,7 +69,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${baloo2.variable} ${nunito.variable}`}>
+    <html lang="en" className={`${baloo2.variable} ${nunito.variable} ${atop.variable}`}>
       <body className="min-h-screen flex flex-col antialiased">
         <Loader />
         <CustomCursor />

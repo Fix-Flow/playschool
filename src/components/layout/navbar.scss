@@ -48,13 +48,39 @@
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .brand-logo-img {
-  height: 68px;
+  height: 72px; /* was 68px — small bump so logo still reads as the anchor */
   width: auto;
   object-fit: contain;
+}
+
+.brand-word {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1;
+  gap: 4px; /* was 2px — a touch more room between name and tagline */
+  padding-top: 4px; /* nudges the block down to optically center against the logo circle */
+}
+
+.brand-name {
+  font-family: var(--font-atop), "Atop", sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.05rem, 3.5vw, 1.4rem); /* dynamically scales down on smaller viewports */
+  color: var(--nav-navy);
+  letter-spacing: 0.03em;
+  line-height: 1;
+}
+
+.brand-tagline {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--nav-navy-soft);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
 }
 
 /* ============================================

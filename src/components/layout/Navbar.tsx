@@ -112,6 +112,10 @@ export default function Navbar() {
         <div className="logo-wrap">
           <Link className="brand" href="#home" aria-label="Tiny Learners home">
             <img src="/logo.webp" alt="Tiny Learners Play School" className="brand-logo-img" />
+            <span className="brand-word">
+              <span className="brand-name">Tiny Learners</span>
+              <span className="brand-tagline">A playful place for learning</span>
+            </span>
           </Link>
         </div>
 
