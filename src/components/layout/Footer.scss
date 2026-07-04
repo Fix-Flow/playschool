@@ -145,7 +145,7 @@
 .rte-cta-btn {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
   background: var(--logo-red);
   color: var(--white);
   padding: 14px 28px;
@@ -154,16 +154,24 @@
   font-weight: 800;
   font-size: 1.05rem;
   text-decoration: none;
-  box-shadow: 0 12px 24px rgba(211, 18, 27, 0.3);
-  transition: all 0.3s ease;
-  will-change: transform;
+  box-shadow: 0 8px 24px rgba(211, 18, 27, 0.3);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  margin-top: 16px;
+  outline: 2px solid transparent;
+  outline-offset: 4px;
 
-  span {
+  .rte-cta-arrow {
+    display: inline-block;
     font-size: 1.2rem;
   }
 
   &:hover {
-    box-shadow: 0 16px 32px rgba(211, 18, 27, 0.4);
+    box-shadow: 0 12px 32px rgba(211, 18, 27, 0.4);
+    background: #e61d27; /* slightly brighter */
+  }
+
+  &:focus-visible {
+    outline-color: var(--logo-red);
   }
 }
 

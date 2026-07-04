@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { FloatingShape } from "@/components/ui/FloatingShapes";
@@ -33,10 +33,11 @@ const AVATARS = [
 ];
 
 const PROGRAMS = [
-  { id: "playgroup", emoji: "\uD83E\uDDF8", name: "Playgroup", age: "1.5 - 2.5 yrs" },
-  { id: "nursery", emoji: "\uD83C\uDF31", name: "Nursery", age: "2.5 - 3.5 yrs" },
-  { id: "lkg", emoji: "\uD83C\uDD70\uFE0F", name: "LKG", age: "3.5 - 4.5 yrs" },
-  { id: "ukg", emoji: "\uD83C\uDF93", name: "UKG", age: "4.5 - 5.5 yrs" },
+  { id: "playgroup", emoji: "🧸", name: "Playgroup", age: "1.5 - 2.5 yrs" },
+  { id: "nursery", emoji: "🌱", name: "Nursery", age: "2.5 - 3.5 yrs" },
+  { id: "pre-kg", emoji: "🚀", name: "Pre-KG", age: "3.5 - 4.5 yrs" },
+  { id: "lkg", emoji: "🅰️", name: "LKG", age: "4.5 - 5.5 yrs" },
+  { id: "ukg", emoji: "🎓", name: "UKG", age: "5.5 - 6.5 yrs" },
 ];
 
 const INTERESTS = [
@@ -104,6 +105,11 @@ export default function AdmissionPage() {
   const [currentStep, setCurrentStep] = useState(0);
   const [submitted, setSubmitted] = useState(false);
   const [errors, setErrors] = useState<Errors>({});
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const [formData, setFormData] = useState<FormData>({
     childName: "", nickname: "", dob: "", avatar: "", program: "",
@@ -144,15 +150,23 @@ export default function AdmissionPage() {
     return Object.keys(newErrors).length === 0;
   };
 
+  const scrollToForm = () => {
+    if (window.innerWidth < 768 && containerRef.current) {
+      containerRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   const handleNext = () => {
     if (!validate()) return;
     setCurrentStep((s) => s + 1);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToForm();
   };
 
   const handleBack = () => {
     setCurrentStep((s) => s - 1);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToForm();
   };
 
   const handleSubmit = () => {
@@ -162,23 +176,23 @@ export default function AdmissionPage() {
       localStorage.setItem("tl_admissions", JSON.stringify([...existing, submission]));
     } catch { /* localStorage not available */ }
     setSubmitted(true);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    scrollToForm();
   };
 
   const stepVariants = {
-    enter: { opacity: 0, x: 60, scale: 0.97 },
-    center: { opacity: 1, x: 0, scale: 1 },
-    exit: { opacity: 0, x: -60, scale: 0.97 },
+    enter: { opacity: 0, y: 10, scale: 0.98 },
+    center: { opacity: 1, y: 0, scale: 1 },
+    exit: { opacity: 0, y: -10, scale: 0.98 },
   };
 
   return (
     <div className="admission-page">
-      <FloatingShape type="ring" colorVar="var(--logo-yellow)" size={90} top="8%" left="2%" duration={10} delay={0} />
-      <FloatingShape type="triangle" colorVar="var(--logo-blue)" size={70} top="15%" right="3%" duration={12} delay={2} />
-      <FloatingShape type="squiggle" colorVar="var(--logo-red)" size={80} bottom="15%" left="1%" duration={9} delay={1} />
-      <FloatingShape type="cloud" colorVar="var(--logo-green)" size={100} bottom="20%" right="2%" duration={14} delay={3} />
-      <FloatingShape type="rainbow" colorVar="var(--logo-yellow)" size={80} top="50%" left="1%" duration={16} delay={4} />
-      <FloatingShape type="pencil" colorVar="var(--logo-blue)" size={70} top="35%" right="1%" duration={11} delay={1.5} />
+      <FloatingShape type="ring" colorVar="var(--logo-yellow)" size={90} top="8%" left="2%" duration={10} delay={0} className="floating-shape-ring" />
+      <FloatingShape type="triangle" colorVar="var(--logo-blue)" size={70} top="15%" right="3%" duration={12} delay={2} className="floating-shape-triangle" />
+      <FloatingShape type="squiggle" colorVar="var(--logo-red)" size={80} bottom="15%" left="1%" duration={9} delay={1} className="floating-shape-squiggle" />
+      <FloatingShape type="cloud" colorVar="var(--logo-green)" size={100} bottom="20%" right="2%" duration={14} delay={3} className="floating-shape-cloud" />
+      <FloatingShape type="rainbow" colorVar="var(--logo-yellow)" size={80} top="50%" left="1%" duration={16} delay={4} className="floating-shape-rainbow" />
+      <FloatingShape type="pencil" colorVar="var(--logo-blue)" size={70} top="35%" right="1%" duration={11} delay={1.5} className="floating-shape-pencil" />
 
       {submitted ? (
         <>
@@ -189,7 +203,7 @@ export default function AdmissionPage() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.5, type: "spring", bounce: 0.4 }}
           >
-            <div className="admission-success">
+            <div className="admission-success" aria-live="polite">
               <motion.span
                 className="success-graphic"
                 initial={{ scale: 0, rotate: -30 }}
@@ -239,21 +253,35 @@ export default function AdmissionPage() {
             <p>Just 4 playful steps and your little one is on the way to their biggest adventure yet.</p>
           </motion.div>
 
-          <div className="admission-progress" role="progressbar" aria-valuenow={currentStep + 1} aria-valuemin={1} aria-valuemax={4}>
-            {STEPS.map((step, i) => (
-              <div key={i} style={{ display: "flex", alignItems: "center", flex: i < STEPS.length - 1 ? 1 : undefined }}>
-                <div className={`progress-step${i < currentStep ? " completed" : ""}${i === currentStep ? " active" : ""}`}>
-                  <div className="progress-step-dot">{i < currentStep ? "\u2713" : step.emoji}</div>
-                  <span className="progress-step-label">{step.label}</span>
-                </div>
-                {i < STEPS.length - 1 && (
-                  <div className="progress-connector" style={{ flex: 1 }}>
-                    <div className="progress-connector-fill" style={{ width: i < currentStep ? "100%" : "0%" }} />
+          <div ref={containerRef} className="admission-content-area">
+            <div className="admission-progress desktop-only" role="progressbar" aria-valuenow={currentStep + 1} aria-valuemin={1} aria-valuemax={4}>
+              {STEPS.map((step, i) => (
+                <div key={i} style={{ display: "flex", alignItems: "center", flex: i < STEPS.length - 1 ? 1 : undefined }}>
+                  <div className={`progress-step${i < currentStep ? " completed" : ""}${i === currentStep ? " active" : ""}`}>
+                    <div className="progress-step-dot">{i < currentStep ? "\u2713" : step.emoji}</div>
+                    <span className="progress-step-label">{step.label}</span>
                   </div>
-                )}
+                  {i < STEPS.length - 1 && (
+                    <div className="progress-connector" style={{ flex: 1 }}>
+                      <div className="progress-connector-fill" style={{ width: i < currentStep ? "100%" : "0%" }} />
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <div className="mobile-stepper mobile-only">
+              <div className="mobile-stepper-meta">
+                <span>Step {currentStep + 1} of 4</span>
+                <span>{Math.round(((currentStep + 1) / 4) * 100)}%</span>
               </div>
-            ))}
-          </div>
+              <div className="mobile-stepper-bar">
+                <div className="mobile-stepper-fill" style={{ width: `${((currentStep + 1) / 4) * 100}%` }} />
+              </div>
+              <div className="mobile-stepper-title">
+                {STEPS[currentStep].title}
+              </div>
+            </div>
 
           <div className="admission-card">
             <AnimatePresence mode="wait">
@@ -314,6 +342,9 @@ export default function AdmissionPage() {
                             <span className="program-card-emoji">{prog.emoji}</span>
                             <span className="program-card-name">{prog.name}</span>
                             <span className="program-card-age">{prog.age}</span>
+                            {formData.program === prog.id && (
+                              <span className="program-card-check" aria-hidden="true">✓</span>
+                            )}
                           </button>
                         ))}
                       </div>
@@ -366,6 +397,9 @@ export default function AdmissionPage() {
                           <button key={interest.id} type="button" className={`interest-btn${formData.interests.includes(interest.id) ? " selected" : ""}`} onClick={() => toggleInterest(interest.id)} aria-pressed={formData.interests.includes(interest.id)}>
                             <span className="interest-emoji">{interest.emoji}</span>
                             <span className="interest-label">{interest.label}</span>
+                            {formData.interests.includes(interest.id) && (
+                              <span className="interest-check" aria-hidden="true">✓</span>
+                            )}
                           </button>
                         ))}
                       </div>
@@ -379,22 +413,25 @@ export default function AdmissionPage() {
 
                 <div className="form-nav">
                   {currentStep > 0 ? (
-                    <button type="button" className="btn-back" onClick={handleBack}>Back</button>
+                    <button type="button" className="btn-back" onClick={handleBack}>
+                      <span className="btn-back-icon" aria-hidden="true">←</span> Back
+                    </button>
                   ) : (
                     <div />
                   )}
                   {currentStep < STEPS.length - 1 ? (
                     <button type="button" className="btn-next" onClick={handleNext} id={`step-next-${currentStep}`}>
-                      Next Step
+                      {["Choose a Program", "Parent Details", "Almost There"][currentStep]} <span className="btn-next-icon" aria-hidden="true">→</span>
                     </button>
                   ) : (
                     <button type="button" className="btn-next btn-submit" onClick={handleSubmit} id="submit-admission">
-                      Submit Application!
+                      Submit Application <span className="btn-next-icon" aria-hidden="true">→</span>
                     </button>
                   )}
                 </div>
               </motion.div>
             </AnimatePresence>
+          </div>
           </div>
         </>
       )}

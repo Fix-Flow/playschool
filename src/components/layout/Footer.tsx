@@ -214,29 +214,17 @@ export default function Footer() {
             <motion.a
               href="/admission"
               className="rte-cta-btn"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: "8px",
-                backgroundColor: "#ef4444",
-                color: "white",
-                padding: "12px 24px",
-                borderRadius: "9999px",
-                fontWeight: "bold",
-                marginTop: "16px",
-              }}
-              animate={{
-                boxShadow: [
-                  "0px 10px 15px -3px rgba(239, 68, 68, 0.3)",
-                  "0px 15px 25px -5px rgba(239, 68, 68, 0.5)",
-                  "0px 10px 15px -3px rgba(239, 68, 68, 0.3)",
-                ],
-              }}
-              transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.95 }}
+              whileHover="hover"
+              whileTap={{ scale: 0.97 }}
             >
-              <span>✨</span> Admissions Open
+              Admissions Open
+              <motion.span 
+                className="rte-cta-arrow" 
+                aria-hidden="true"
+                variants={{
+                  hover: { x: 4 }
+                }}
+              >→</motion.span>
             </motion.a>
           </motion.div>
 

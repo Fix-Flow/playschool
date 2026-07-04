@@ -30,6 +30,7 @@
   --radius-xl: 46px;
   --radius-lg: 34px;
   --radius-md: 22px;
+  --mobile-page-gutter: clamp(16px, 4.5vw, 20px);
 }
 
 * {
@@ -40,7 +41,7 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 105px;
+  scroll-padding-top: 110px;
 }
 
 html, body {
@@ -502,8 +503,8 @@ p {
 
 .wa-btn {
   position: fixed;
-  bottom: 24px;
-  right: 24px;
+  right: 30px;
+  bottom: 30px;
   z-index: 9999;
   width: 60px;
   height: 60px;
@@ -536,8 +537,8 @@ p {
 
 @media (max-width: 760px) {
   .wa-btn {
-    bottom: 16px;
-    right: 16px;
+    bottom: calc(85px + env(safe-area-inset-bottom));
+    right: 20px;
     width: 52px;
     height: 52px;
   }
