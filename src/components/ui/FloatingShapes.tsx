@@ -55,7 +55,7 @@ export function FloatingShape({
 
   return (
     <motion.div
-      className={`floating-shape ${className}`}
+      className={`floating-shape floating-shape-${type} ${className}`.trim()}
       style={style}
       animate={isStatic ? {} : animation}
       transition={

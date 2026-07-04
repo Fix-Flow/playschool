@@ -187,12 +187,12 @@ export default function AdmissionPage() {
 
   return (
     <div className="admission-page">
-      <FloatingShape type="ring" colorVar="var(--logo-yellow)" size={90} top="8%" left="2%" duration={10} delay={0} className="floating-shape-ring" />
-      <FloatingShape type="triangle" colorVar="var(--logo-blue)" size={70} top="15%" right="3%" duration={12} delay={2} className="floating-shape-triangle" />
-      <FloatingShape type="squiggle" colorVar="var(--logo-red)" size={80} bottom="15%" left="1%" duration={9} delay={1} className="floating-shape-squiggle" />
-      <FloatingShape type="cloud" colorVar="var(--logo-green)" size={100} bottom="20%" right="2%" duration={14} delay={3} className="floating-shape-cloud" />
-      <FloatingShape type="rainbow" colorVar="var(--logo-yellow)" size={80} top="50%" left="1%" duration={16} delay={4} className="floating-shape-rainbow" />
-      <FloatingShape type="pencil" colorVar="var(--logo-blue)" size={70} top="35%" right="1%" duration={11} delay={1.5} className="floating-shape-pencil" />
+      <FloatingShape type="ring" colorVar="var(--logo-yellow)" size={90} top="8%" left="2%" duration={10} delay={0} />
+      <FloatingShape type="triangle" colorVar="var(--logo-blue)" size={70} top="15%" right="3%" duration={12} delay={2} />
+      <FloatingShape type="squiggle" colorVar="var(--logo-red)" size={80} bottom="15%" left="1%" duration={9} delay={1} />
+      <FloatingShape type="cloud" colorVar="var(--logo-green)" size={100} bottom="20%" right="2%" duration={14} delay={3} />
+      <FloatingShape type="rainbow" colorVar="var(--logo-yellow)" size={80} top="50%" left="1%" duration={16} delay={4} />
+      <FloatingShape type="pencil" colorVar="var(--logo-blue)" size={70} top="35%" right="1%" duration={11} delay={1.5} />
 
       {submitted ? (
         <>
