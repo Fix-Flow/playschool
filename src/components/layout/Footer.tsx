@@ -3,16 +3,17 @@
 import React from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { MapPin, Phone, Mail, Clock, ChevronRight } from "lucide-react";
+import Link from "next/link";
 import "./Footer.scss";
 
 const NAV_LINKS = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#programs", label: "Programs" },
-  { href: "#activities", label: "Activities" },
-  { href: "#gallery", label: "Gallery" },
-  { href: "#testimonials", label: "Voices" },
-  { href: "#contact", label: "Admissions" },
+  { href: "/#home", label: "Home" },
+  { href: "/#about", label: "About" },
+  { href: "/#programs", label: "Programs" },
+  { href: "/#activities", label: "Activities" },
+  { href: "/#gallery", label: "Gallery" },
+  { href: "/#testimonials", label: "Voices" },
+  { href: "/admission", label: "Admissions" },
 ];
 
 /* ─── Ambient Particles: Floating Sandbox Bubbles ─── */
@@ -211,7 +212,7 @@ export default function Footer() {
             </p>
 
             <motion.a
-              href="#contact"
+              href="/admission"
               className="rte-cta-btn"
               style={{
                 display: "inline-flex",
@@ -413,15 +414,12 @@ export default function Footer() {
           }}
         >
           <div className="rte-bottom-left">
-            <p className="rte-copyright">
-              © {currentYear} PlaySchl. All rights reserved. Made with ❤️ for tiny learners.
+            <p className="rte-copyright" style={{ fontSize: "12px", lineHeight: "1.6" }}>
+              © {currentYear} Tiny Learners Play School. All Rights Reserved. | Website designed & developed by Fix&Flow.
             </p>
           </div>
 
-          <div className="rte-legal" style={{ display: "flex", gap: "24px" }}>
-            <a href="#privacy">Privacy Policy</a>
-            <a href="#safety">Campus Safety</a>
-          </div>
+
         </div>
       </div>
 

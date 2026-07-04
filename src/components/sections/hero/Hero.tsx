@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 import { FloatingShape } from "@/components/ui/FloatingShapes";
 import "./Hero.scss";
 
@@ -121,10 +122,10 @@ export default function Hero() {
               animate={startAnim ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
               transition={{ duration: 0.8, delay: 1.5, ease: "easeOut" }}
             >
-              <a href="#admissions" className="bouncy-btn btn-red">
+              <Link href="/admission" className="bouncy-btn btn-red">
                 Book a Visit
                 <span aria-hidden="true">🎈</span>
-              </a>
+              </Link>
             </motion.div>
           </div>
 

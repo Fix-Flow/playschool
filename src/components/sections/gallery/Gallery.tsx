@@ -17,7 +17,7 @@ const items = Array.from({ length: 39 }, (_, i) => {
       ? "span-2"
       : "",
   };
-});
+}).filter(item => item.id !== 12);
 
 export default function Gallery() {
   const [isExpanded, setIsExpanded] = useState(false);

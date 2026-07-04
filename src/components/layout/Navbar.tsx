@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import "./navbar.scss";
 
 const NAV_ITEMS = [
@@ -15,6 +16,7 @@ const NAV_ITEMS = [
 ] as const;
 
 export default function Navbar() {
+  const pathname = usePathname();
   const [navOpen, setNavOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
   const [isHidden, setIsHidden] = useState(false);
@@ -110,7 +112,17 @@ export default function Navbar() {
     <header className={`site-header ${isHidden ? "hidden-nav" : ""}`}>
       <div className="header-inner">
         <div className="logo-wrap">
-          <Link className="brand" href="#home" aria-label="Tiny Learners home">
+          <Link
+            className="brand"
+            href={pathname === "/" ? "#home" : "/"}
+            aria-label="Tiny Learners home"
+            onClick={(e) => {
+              if (pathname === "/") {
+                e.preventDefault();
+                document.getElementById("home")?.scrollIntoView({ behavior: "smooth" });
+              }
+            }}
+          >
             <img src="/logo.webp" alt="Tiny Learners Play School" className="brand-logo-img" />
             <span className="brand-word">
               <span className="brand-name">Tiny Learners</span>
@@ -170,20 +182,23 @@ export default function Navbar() {
             />
 
             {NAV_ITEMS.map((item) => {
-              const isActive = activeSection === item.id;
+              const isActive = activeSection === item.id && pathname === "/";
+              const href = pathname === "/" ? `#${item.id}` : `/#${item.id}`;
               return (
                 <Link
                   key={item.id}
                   ref={(el) => {
                     linkRefs.current[item.id] = el;
                   }}
-                  href={`#${item.id}`}
+                  href={href}
                   className={`${item.className} ${isActive ? "active" : ""}`}
                   onClick={() => {
-                    isScrollingRef.current = true;
-                    setActiveSection(item.id);
+                    if (pathname === "/") {
+                      isScrollingRef.current = true;
+                      setActiveSection(item.id);
+                      setTimeout(() => (isScrollingRef.current = false), 1000);
+                    }
                     setNavOpen(false);
-                    setTimeout(() => (isScrollingRef.current = false), 1000);
                   }}
                 >
                   {isActive && (
@@ -198,16 +213,13 @@ export default function Navbar() {
               );
             })}
             <Link
-              href="#footer"
-              className={`nav-item-admissions ${activeSection === "footer" ? "active" : ""}`}
+              href="/admission"
+              className={`nav-item-admissions ${pathname === "/admission" ? "active" : ""}`}
               onClick={() => {
-                isScrollingRef.current = true;
-                setActiveSection("footer");
                 setNavOpen(false);
-                setTimeout(() => (isScrollingRef.current = false), 1000);
               }}
             >
-              <span className="nav-text">Call Now</span>
+              <span className="nav-text">Apply Now</span>
             </Link>
           </nav>
         </div>
