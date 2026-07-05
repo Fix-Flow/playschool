@@ -21,10 +21,10 @@ export default function About() {
         >
           <div className="founder-card">
             <div className="photo-wrapper">
-              <img src="/principal.webp" alt="Principal and student" className="founder-photo" />
+              <img src="/principal-bhavani.jpg" alt="Nayini Bhavani Murali, Principal of Tiny Learners" className="founder-photo" />
             </div>
             <div className="founder-info">
-              <h3>Bhavani</h3>
+              <h3>Nayini Bhavani Murali</h3>
               <p>Founder & Principal</p>
             </div>
           </div>

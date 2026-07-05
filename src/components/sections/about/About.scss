@@ -46,9 +46,10 @@
         width: 100%;
         height: 100%;
         object-fit: cover;
+        object-position: center top;
         display: block;
-        transform: scale(1.35); /* Adjust this number to zoom in (e.g., 1.2, 1.5) */
-        transform-origin: center 25%; /* Change this to adjust which part stays in frame (e.g., center 10% for faces) */ 
+        transform: scale(1.22);
+        transform-origin: center 15%;
       }
     }
 
@@ -180,6 +181,11 @@
 
       .photo-wrapper {
         height: 320px;
+
+        .founder-photo {
+          transform: scale(1.1);
+          transform-origin: center 15%;
+        }
       }
     }
 
@@ -207,6 +213,11 @@
           height: 250px;
           margin-bottom: 12px;
           border-radius: 14px;
+
+          .founder-photo {
+            transform: scale(1);
+            transform-origin: center top;
+          }
         }
 
         .founder-info {
