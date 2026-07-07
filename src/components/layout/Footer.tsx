@@ -13,7 +13,7 @@ const NAV_LINKS = [
   { href: "/#activities", label: "Activities" },
   { href: "/#gallery", label: "Gallery" },
   { href: "/#testimonials", label: "Voices" },
-  { href: "/admission", label: "Admissions" },
+  { href: "/enquiry", label: "Enquiry" },
 ];
 
 /* ─── Ambient Particles: Floating Sandbox Bubbles ─── */
@@ -212,12 +212,12 @@ export default function Footer() {
             </p>
 
             <motion.a
-              href="/admission"
+              href="/enquiry"
               className="rte-cta-btn"
               whileHover="hover"
               whileTap={{ scale: 0.97 }}
             >
-              Admissions Open
+              Enquire Now
               <motion.span 
                 className="rte-cta-arrow" 
                 aria-hidden="true"

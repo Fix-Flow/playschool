@@ -122,8 +122,8 @@ export default function Hero() {
               animate={startAnim ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
               transition={{ duration: 0.8, delay: 1.5, ease: "easeOut" }}
             >
-              <Link href="/admission" className="bouncy-btn btn-red" id="hero-cta">
-                Begin Their Journey
+              <Link href="/enquiry" className="bouncy-btn btn-red" id="hero-cta">
+                Enquire Now
                 <span className="btn-arrow" aria-hidden="true">→</span>
               </Link>
             </motion.div>

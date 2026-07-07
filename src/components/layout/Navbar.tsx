@@ -213,13 +213,13 @@ export default function Navbar() {
               );
             })}
             <Link
-              href="/admission"
-              className={`nav-item-admissions ${pathname === "/admission" ? "active" : ""}`}
+              href="/enquiry"
+              className={`nav-item-admissions ${pathname === "/enquiry" ? "active" : ""}`}
               onClick={() => {
                 setNavOpen(false);
               }}
             >
-              <span className="nav-text">Apply Now</span>
+              <span className="nav-text">Enquire Now</span>
             </Link>
           </nav>
         </div>
