@@ -24,6 +24,16 @@ export default function Navbar() {
   const [catTop, setCatTop] = useState<number | null>(null);
   const [catRightEdge, setCatRightEdge] = useState<number | null>(null);
 
+  // Toggle body class so the WhatsApp button can be hidden when the nav is open
+  useEffect(() => {
+    if (navOpen) {
+      document.body.classList.add("nav-open");
+    } else {
+      document.body.classList.remove("nav-open");
+    }
+    return () => document.body.classList.remove("nav-open");
+  }, [navOpen]);
+
   const isScrollingRef = useRef(false);
   const lastScrollY = useRef(0);
   const navLinksRef = useRef<HTMLElement>(null);

@@ -505,7 +505,7 @@ p {
   position: fixed;
   right: 30px;
   bottom: 30px;
-  z-index: 9999;
+  z-index: 50;
   width: 60px;
   height: 60px;
   border-radius: 50%;
@@ -533,6 +533,11 @@ p {
 
 .wa-btn:active {
   transform: scale(0.96) !important;
+}
+
+/* Hide WhatsApp button when mobile nav is open */
+body.nav-open .wa-btn {
+  display: none !important;
 }
 
 @media (max-width: 760px) {

@@ -512,6 +512,8 @@ export default function Footer() {
                         width: "120px",
                         height: "auto",
                         marginBottom: "12px",
+                        background: "transparent",
+                        mixBlendMode: "multiply",
                       }}
                     />
                     <div style={{
