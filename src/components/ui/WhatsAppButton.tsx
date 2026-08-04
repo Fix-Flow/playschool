@@ -7,7 +7,7 @@ export default function WhatsAppButton() {
   const [visible, setVisible] = useState(false);
 
   const phoneNumber = "917013717903";
-  const message = "Hello PlaySchl!";
+  const message = "Hello Tinylearners!";
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
   useEffect(() => {

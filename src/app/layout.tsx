@@ -30,10 +30,13 @@ const atop = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "PlaySchl — Where Learning Meets Play 🎨",
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://tinylearners.in"),
+  title: "Tiny Learners Play School",
   description:
-    "PlaySchl is a joyful playschool nurturing bright futures through play-based learning. Explore our programs, activities, and admissions for your child.",
+    "A warm, joyful space for children aged 1.5 to 5.5 years to play, explore, and grow.",
   keywords: [
+    "Tiny Learners",
+    "Tiny Learners Play School",
     "playschool",
     "preschool",
     "early childhood education",
@@ -42,20 +45,40 @@ export const metadata: Metadata = {
     "nursery school",
     "admissions",
     "kids school",
+    "Siddipet",
   ],
+  icons: {
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon.png", type: "image/png", sizes: "512x512" },
+    ],
+    apple: [
+      { url: "/apple-icon.png", sizes: "180x180", type: "image/png" },
+    ],
+    shortcut: "/favicon.ico",
+  },
   openGraph: {
-    title: "PlaySchl — Where Learning Meets Play 🎨",
+    title: "Tiny Learners Play School",
     description:
-      "A joyful, safe space where little ones learn through play, creativity, and wonder.",
+      "A warm, joyful space for children aged 1.5 to 5.5 years to play, explore, and grow.",
     type: "website",
     locale: "en_IN",
-    siteName: "PlaySchl",
+    siteName: "Tiny Learners Play School",
+    images: [
+      {
+        url: "/logo.png",
+        width: 750,
+        height: 750,
+        alt: "Tiny Learners Play School Logo",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "PlaySchl — Where Learning Meets Play 🎨",
+    title: "Tiny Learners Play School",
     description:
-      "A joyful, safe space where little ones learn through play, creativity, and wonder.",
+      "A warm, joyful space for children aged 1.5 to 5.5 years to play, explore, and grow.",
+    images: ["/logo.png"],
   },
   robots: {
     index: true,
