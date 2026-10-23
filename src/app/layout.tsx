@@ -9,6 +9,7 @@ import Navbar from "@/components/layout/Navbar";
 import GlobalInteractions from "@/components/layout/GlobalInteractions";
 import Footer from "@/components/layout/Footer";
 import WhatsAppButton from "@/components/ui/WhatsAppButton";
+import { Analytics } from "@vercel/analytics/next";
 
 const baloo2 = Baloo_2({
   variable: "--font-baloo-2",
@@ -105,6 +106,7 @@ export default function RootLayout({
         </div>
         <GlobalInteractions />
         <WhatsAppButton />
+        <Analytics />
       </body>
     </html>
   );
